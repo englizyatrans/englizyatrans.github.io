@@ -8,8 +8,9 @@
   سياسة الخصوصية لتطبيق الركاب Englizya Trips (com.englizya.trips) - 1 ديسمبر 2026، واتختصرت 2 ديسمبر (صاحب المشروع: «حاول تختصر»).
   جوجل (شاشة الموافقة على الدخول بجوجل) وجوجل بلاي وآبل بيطلبوا رابط ليها: https://englizyatrans.github.io/privacy/
   مكتوبة على اللي التطبيق بيعمله فعلاً: الدخول برقم وكود SMS (SMS Misr) أو بجوجل/آبل/فيسبوك، والدفع كاش في الجراج،
-  والـ QR بيتعمل على التليفون، ومسح الحساب من جوه التطبيق (op_me_delete). صلاحيات التليفون: الإنترنت بس.
-  لو اتضاف الموقع أو الكاميرا القسم 3 يتعدل قبل النسخة دي ما تنزل. البناء: build_site.js (اللوجو بيتحط وقت البناء).
+  والـ QR بيتعمل على التليفون، ومسح الحساب من جوه التطبيق (op_me_delete).
+  2 ديسمبر (483-485): الدفع بإيزي كاش وانستا باي (صورة التحويل)، والكاميرا لمسح QR الأتوبيس، والصور لاختيار صورة التحويل، ونوع الموبايل.
+  أي صلاحية جديدة القسم 3 يتعدل قبل النسخة دي ما تنزل، وأمان البيانات في Play Console كمان. البناء: build_site.js (اللوجو بيتحط وقت البناء).
 -->
 <style>
   :root { --bg: #F4F6FB; --card: #FFFFFF; --tx: #1C2A6B; --body: #2B3242; --mu: #6B7387; --or: #F06A1D; --line: #E3E7F0; }
@@ -51,21 +52,22 @@
     <h2>1. بنجمع إيه</h2>
     <ul>
       <li><b>رقم الموبايل والاسم</b> - ولو دخلت بجوجل أو آبل أو فيسبوك: الاسم والإيميل بس، <b>من غير الباسورد</b>.</li>
-      <li><b>الاشتراكات:</b> الباقة والمبلغ والجراج ورقم الإيصال. الدفع كاش، ومفيش بيانات كروت.</li>
-      <li><b>الرحلات:</b> الخط والعربية والوقت ورقم التذكرة لما السواق يمسح الكود.</li>
-      <li>المفضلة والتقييمات والشكاوى.</li>
+      <li><b>الاشتراكات والدفع:</b> الباقة والمبلغ وطريقة الدفع ورقم الإيصال. الدفع بالكارت أو المحفظة بيتم في صفحة <b>إيزي كاش</b>،
+        وإحنا <b>ما بنشوفش بيانات الكارت</b> - بيوصلنا رقم العملية بس. ولو دفعت بانستا باي: <b>صورة التحويل</b> اللي بتبعتها، علشان الحسابات تراجعها.</li>
+      <li><b>الرحلات:</b> الخط والعربية والوقت ورقم التذكرة وعدد الركاب.</li>
+      <li>المفضلة والتقييمات والشكاوى، ونوع الموبايل (أندرويد أو آيفون).</li>
     </ul>
 
     <h2>2. بنستخدمها في إيه</h2>
     <p>الدخول، وتشغيل الاشتراكات والتذاكر، والرد على الشكاوى، وحسابات الشركة. <b>مفيش إعلانات ومش بنبيع بياناتك.</b></p>
 
     <h2>3. صلاحيات التليفون</h2>
-    <p>الإنترنت بس. التطبيق <b>مش بيستخدم الكاميرا ولا الموقع ولا الصور ولا جهات الاتصال</b>.
-      كود الركوب بيتغير كل 30 ثانية، ومحدش يقدر يستخدم صورته.</p>
+    <p>الإنترنت، و<b>الكاميرا</b> بس لما تختار تمسح QR الأتوبيس بنفسك (الصورة ما بتتحفظش)، و<b>الصور</b> بس لما تختار صورة تحويل انستا باي.
+      التطبيق <b>مش بيستخدم الموقع ولا جهات الاتصال</b>. كود الركوب بيتغير كل 30 ثانية، ومحدش يقدر يستخدم صورته.</p>
 
     <h2>4. مين بيشوفها</h2>
     <p>موظفين الشركة حسب شغلهم بس (الجراج والسواق والمفتش وخدمة العملاء والحسابات)، وشركة الرسايل (SMS Misr) علشان توصّل الكود،
-      وجوجل أو آبل أو فيسبوك لو دخلت بيهم. غير كده لأ، إلا لو جهة رسمية طلبت بالقانون. الاتصال كله مشفّر.</p>
+      وشركة الدفع (إيزي كاش) لو دفعت بيها، وجوجل أو آبل أو فيسبوك لو دخلت بيهم. غير كده لأ، إلا لو جهة رسمية طلبت بالقانون. الاتصال كله مشفّر.</p>
 
     <h2>5. مسح الحساب</h2>
     <div class="box">من التطبيق: <b>حسابي ثم «امسح حسابي»</b>، أو ابعتلنا إيميل.</div>
@@ -83,20 +85,21 @@
     <h2>1. What we collect</h2>
     <ul>
       <li><b>Mobile number and name</b> - and if you sign in with Google, Apple or Facebook: your name and email only, <b>never your password</b>.</li>
-      <li><b>Plans:</b> plan, amount, garage and receipt number. Payment is in cash; no card data.</li>
-      <li><b>Rides:</b> line, vehicle, time and ticket number when the driver scans your code.</li>
-      <li>Favourites, ratings and complaints.</li>
+      <li><b>Plans and payments:</b> plan, amount, payment method and receipt number. Card or wallet payments happen on the <b>EasyKash</b> page;
+        <b>we never see your card details</b>, only the transaction number. If you pay by InstaPay: the <b>transfer screenshot</b> you send, so our accounts team can check it.</li>
+      <li><b>Rides:</b> line, vehicle, time, ticket number and number of riders.</li>
+      <li>Favourites, ratings and complaints, and your phone type (Android or iPhone).</li>
     </ul>
 
     <h2>2. How we use it</h2>
     <p>Sign-in, running plans and tickets, answering complaints, and company accounting. <b>No ads, and we never sell your data.</b></p>
 
     <h2>3. Phone permissions</h2>
-    <p>Internet only. The app <b>does not use the camera, location, photos or contacts</b>.
-      The boarding code changes every 30 seconds, so a photo of it cannot be reused.</p>
+    <p>Internet, the <b>camera</b> only when you choose to scan the bus QR yourself (no image is saved), and <b>photos</b> only when you pick an InstaPay transfer screenshot.
+      The app <b>does not use location or contacts</b>. The boarding code changes every 30 seconds, so a photo of it cannot be reused.</p>
 
     <h2>4. Who sees it</h2>
-    <p>Company staff who need it for their work only, our SMS provider (SMS Misr) to deliver the code, and Google, Apple or Facebook
+    <p>Company staff who need it for their work only, our SMS provider (SMS Misr) to deliver the code, our payment provider (EasyKash) if you pay with it, and Google, Apple or Facebook
       if you sign in with them. No one else, unless an official authority requires it by law. All connections are encrypted.</p>
 
     <h2>5. Deleting your account</h2>
